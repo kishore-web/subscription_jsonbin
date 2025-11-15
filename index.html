@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <h1>Personal Subscription Tracker</h1>
+      <p>Capture every subscription, why it matters, and who is using it.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="card-header">
+        <h2 id="form-title">Add New Subscription</h2>
+      </div>
+      <form id="subscription-form" class="form-grid">
+        <div class="form-control">
+          <label for="subscriptionName">Subscription Name *</label>
+          <input type="text" id="subscriptionName" name="subscriptionName" placeholder="Netflix, Canva, etc." required>
+        </div>
+
+        <div class="form-control">
+          <label for="emailUsed">Email Used</label>
+          <input type="email" id="emailUsed" name="emailUsed" placeholder="name@email.com">
+        </div>
+
+        <div class="form-control">
+          <label for="mobileUsed">Mobile Number Used</label>
+          <input type="tel" id="mobileUsed" name="mobileUsed" placeholder="+1 555 123 4567">
+        </div>
+
+        <div class="form-control">
+          <label for="amountPaid">Amount Paid *</label>
+          <input type="number" id="amountPaid" name="amountPaid" min="0" step="0.01" placeholder="9.99" required>
+        </div>
+
+        <div class="form-control">
+          <label for="subscriptionMonthlyStarted">Subscription Start Date *</label>
+          <input type="date" id="subscriptionMonthlyStarted" name="subscriptionMonthlyStarted" required>
+        </div>
+
+        <div class="form-control">
+          <label for="paymentDetailsUsed">Payment Details Used</label>
+          <input type="text" id="paymentDetailsUsed" name="paymentDetailsUsed" placeholder="Card **** 4242, UPI, etc.">
+        </div>
+
+        <div class="form-control">
+          <label for="paidBy">Paid By</label>
+          <input type="text" id="paidBy" name="paidBy" placeholder="Me, Friend, Company">
+        </div>
+
+        <div class="form-control">
+          <label for="usedBy">Used By</label>
+          <input type="text" id="usedBy" name="usedBy" placeholder="Me, Family member, Team">
+        </div>
+
+        <div class="form-control">
+          <label for="why">Why</label>
+          <input type="text" id="why" name="why" placeholder="Short reason for this subscription">
+        </div>
+
+        <div class="form-control form-control-full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Any extra details worth remembering"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-button">Save Subscription</button>
+          <button type="button" id="cancel-edit-button" class="secondary-button hidden">Cancel Edit</button>
+        </div>
+      </form>
+      <div id="status-message" class="status-bar" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Saved Subscriptions</h2>
+        <p class="subtle-text">Data automatically syncs with jsonbin.io.</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Subscription</th>
+              <th>Amount</th>
+              <th>Start Date</th>
+              <th>Paid By</th>
+              <th>Used By</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subscriptions-body">
+            <tr>
+              <td colspan="6" class="empty-state">No subscriptions yet. Add your first one above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Tip: Replace the placeholders in <code>script.js</code> with your jsonbin.io credentials before using.</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
